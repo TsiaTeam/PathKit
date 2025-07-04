@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="soa-model-core-1.6.4-SNAPSHOT-patched-jar-with-dependencies">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/lib/soa-model-core-1.6.4-SNAPSHOT-patched-jar-with-dependencies.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

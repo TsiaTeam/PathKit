@@ -1,0 +1,60 @@
+fingerprints:
+  - name: nacos
+    paths: ["/nacos", "/config/nacos"]
+    conditions:
+      any_of:
+        - status: "!404"
+          body_match_expr: "(body.contains('nacos.console.mode') && body.contains('standalone')) || body.contains('Nacos')"
+        - headers:
+            Location: ".*nacos.*"
+
+  - name: geoserver
+    paths: ["/geoserver"]
+    conditions:
+      any_of:
+      - status: "!404"
+        body_match_expr: 'body.contains("GeoServer: 欢迎") || body.contains("/org.geoserver.web.geoserverbasepage/") || body.contains("class=\\"geoserver lebeg") || body.contains("/org.geoserver.web.GeoServerBasePage/") || body.contains("\\\\webapps\\\\geoserver") || body.contains("geoserver")'
+      - headers:
+          Location: ".*geoserver.*"
+
+  - name: xxl-job
+    paths: ["/xxl-job-admin", "/toLogin", "/xxl-job-admin/toLogin"]
+    conditions:
+      any_of:
+        - status: "!404"
+          body_match_expr: "(body.contains('/static/adminlte/dist/css/AdminLTE.min.css') && body.contains('bower_components/PACE/pace.min.js')) || body.contains('分布式任务调度平台XXL-JOB') || body.contains('任务调度中心')"
+        - headers:
+            Location: ".*xxl-job-admin.*"
+
+  - name: finereport
+    paths: ["/report/ReportServer", "/ReportServer", "/WebReport/decision/remote/design/channel", "/webroot/decision/login", "/webroot"]
+    conditions:
+      status: "!404"
+      body_match_expr: "body.contains('down.download?FM_SYS_ID') || body.contains('isSupportForgetPwd') || (body.contains('ReportServer') && body.contains('=fs')) || (body.contains('>数据决策系统') && body.contains('ReportServer?op'))"
+
+  - name: solr
+    paths: ["/solr"]
+    conditions:
+      any_of:
+        - status: "!404"
+          body_match_expr: "body.contains('solrcore initialization failures') || body.contains('app_config.solr_path') || body.contains('SolrCore Initialization Failures') || body.contains('ng-app=\"solrAdminApp\"')"
+        - headers:
+            Location: ".*solr.*"
+
+  - name: ureport
+    paths: ["/sys/ureport", "/ureport"]
+    conditions:
+      status: "!404"
+      body_match_expr: "body.contains('ureport') || body.contains('UReport')"
+
+  - name: jmreport
+    paths: ["/jeecg-boot/jmreport", "/jmreport", "/jmreport/list", "/jeecg-boot/jmreport/list"]
+    conditions:
+      status: "!404"
+      body_match_expr: "body.contains('jmreport') || body.contains('在线设计')"
+
+  - name: jeecg
+    paths: ["/jeecg-boot"]
+    conditions:
+      status: "!404"
+      body_match_expr: "(body.contains('var htmlRoot = document.getElementById(\\'htmlRoot\\')') && body.contains('var theme = window.localStorage.getItem(\\'__APP__DARK__MODE__\\');')) || (body.contains('href=/logo.png>') && body.contains('src=/cdn/babel-polyfill/polyfill_7_2_5.js')) || body.contains('JeecgBoot 企业级低代码平台') || body.contains('jeecg-boot') || (body.contains('color: #222222;') && body.contains('lang=zh-cmn-Hans') && body.contains('loader-')) || body.contains('onlinePreviewDomainURL\\'] = \\'http://fileview.jeecg.com')"
