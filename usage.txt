@@ -1,1 +1,0 @@
-用 mvn clean package 编译 不然会有依赖问题
